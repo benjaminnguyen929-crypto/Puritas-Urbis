@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puritas Urbis — Mass &amp; Cass Cleanup Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181c;
+    --ink-2:#1c2227;
+    --ink-3:#232a30;
+    --paper:#ede9e0;
+    --paper-dim:#9aa3a3;
+    --amber:#e2872a;
+    --teal:#5c9686;
+    --line:#333a40;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,24,28,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1080px;margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;font-size:18px;font-weight:600;
+  }
+  .brand svg{width:130px;height:27px;flex-shrink:0;}
+  nav ul{list-style:none;display:flex;gap:28px;}
+  nav a{
+    font-size:14px;text-decoration:none;color:var(--paper-dim);
+    transition:color .2s;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--amber);}
+  nav a:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
+  .nav-cta{
+    font-size:13px;padding:9px 16px;border:1px solid var(--amber);
+    border-radius:2px;color:var(--amber) !important;
+  }
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 100px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-seal{
+    position:absolute;
+    right:-90px;top:50%;transform:translateY(-50%);
+    width:480px;height:480px;
+    opacity:0.06;
+    animation:spin 90s linear infinite;
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg);}}
+  .hero-grid{
+    display:grid;grid-template-columns:1.3fr 0.9fr;gap:56px;align-items:center;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(42px,6vw,68px);
+    line-height:1.02;
+    margin:18px 0 10px;
+  }
+  .hero .latin{
+    font-style:italic;color:var(--paper-dim);font-size:16px;margin-bottom:22px;
+    font-family:'Fraunces',serif;
+  }
+  .hero p.lede{
+    font-size:17px;color:var(--paper-dim);max-width:46ch;margin-bottom:34px;
+  }
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:0.04em;
+    padding:14px 22px;border-radius:2px;text-decoration:none;
+    display:inline-block;transition:transform .15s, background .2s;
+  }
+  .btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+  .btn-primary{background:var(--amber);color:var(--ink);font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper-dim);transform:translateY(-2px);}
+
+  .hero-seal-card{
+    border:1px solid var(--line);
+    background:var(--ink-2);
+    border-radius:4px;
+    padding:36px;
+    text-align:center;
+  }
+  .hero-seal-card svg{width:100%;max-width:460px;height:auto;margin:0 auto 18px;}
+  .hero-seal-card .motto{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;
+    color:var(--paper-dim);text-transform:uppercase;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,4vw,38px);margin-top:10px;}
+  .section-head p{color:var(--paper-dim);margin-top:14px;font-size:16px;}
+
+  /* ---------- PROBLEM STATS ---------- */
+  .stat-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+    margin-top:8px;
+  }
+  .stat{background:var(--ink);padding:34px 28px;}
+  .stat .num{
+    font-family:'Fraunces',serif;font-size:44px;color:var(--amber);
+    display:block;margin-bottom:6px;
+  }
+  .stat .label{font-size:14px;color:var(--paper-dim);}
+  .problem-copy{margin-top:40px;max-width:70ch;color:var(--paper-dim);font-size:15.5px;}
+  .problem-copy strong{color:var(--paper);font-weight:600;}
+
+  /* ---------- SOLUTIONS ---------- */
+  .sol-list{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+  .sol-item{
+    display:grid;grid-template-columns:80px 1fr;gap:28px;
+    padding:36px 0;border-bottom:1px solid var(--line);
+  }
+  .sol-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--teal);
+    padding-top:4px;display:flex;flex-direction:column;gap:12px;
+  }
+  .sol-item h3{font-size:21px;margin-bottom:8px;color:var(--paper);}
+  .sol-item p{color:var(--paper-dim);font-size:15px;max-width:62ch;}
+  .sol-item .meta{
+    margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--amber);letter-spacing:0.03em;
+  }
+  .sol-icon{width:44px;height:44px;}
+  .sol-icon svg{width:100%;height:100%;}
+
+  /* ---------- GET INVOLVED ---------- */
+  .involve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .involve-card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:4px;
+    padding:28px;
+  }
+  .involve-card h3{font-size:18px;margin-bottom:10px;}
+  .involve-card p{color:var(--paper-dim);font-size:14.5px;}
+  .involve-icon{width:38px;height:38px;margin-bottom:16px;}
+  .involve-icon svg{width:100%;height:100%;}
+  .safety-note{
+    margin-top:36px;padding:22px 24px;border-left:2px solid var(--amber);
+    background:var(--ink-2);font-size:14.5px;color:var(--paper-dim);
+  }
+  .safety-note strong{color:var(--paper);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact-list{list-style:none;}
+  .contact-list li{
+    padding:22px 0;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  }
+  .contact-list .k{color:var(--paper-dim);font-size:13px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.08em;}
+  .contact-list .v{font-size:17px;text-align:right;}
+  .contact-list a{text-decoration:none;border-bottom:1px solid var(--amber);color:var(--paper);}
+  .contact-list a:hover{color:var(--amber);}
+  .contact-note{color:var(--paper-dim);font-size:15px;}
+  .contact-note p + p{margin-top:14px;}
+
+  footer{padding:40px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer p{font-size:13px;color:var(--paper-dim);}
+
+  @media (max-width:820px){
+    nav ul{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-seal{display:none;}
+    .stat-grid{grid-template-columns:1fr;}
+    .involve-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;gap:36px;}
+    .sol-item{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <svg viewBox="0 0 580 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="20" y1="108" x2="560" y2="108" stroke="#333a40" stroke-width="2"/>
+
+        <!-- figure 1: standing, teal -->
+        <g transform="translate(60,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 16 38 L 30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <circle cx="30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+        </g>
+
+        <!-- figure 2: bending, picking up needle, amber -->
+        <g transform="translate(170,8)">
+          <g transform="rotate(55 0 72)">
+            <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#e2872a" stroke-width="2"/>
+            <rect x="-16" y="30" width="32" height="42" rx="14" fill="#e2872a"/>
+            <path d="M -16 38 L -28 55" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="-28" cy="55" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          </g>
+          <path d="M 10 46 L 34 88" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="34" cy="88" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -6 72 L -18 84 L -10 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 8 72 L 18 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-10" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="18" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <g transform="rotate(25 40 92)">
+            <rect x="30" y="89" width="20" height="5" rx="2" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+            <rect x="26" y="89" width="5" height="5" fill="#9aa3a3" stroke="#14181c" stroke-width="1"/>
+            <line x1="50" y1="91.5" x2="58" y2="91.5" stroke="#ede9e0" stroke-width="2"/>
+          </g>
+        </g>
+
+        <!-- figure 3: standing, teal -->
+        <g transform="translate(280,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 16 38 L 30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <circle cx="30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+        </g>
+
+        <!-- figure 4: standing, holding open bag, amber -->
+        <g transform="translate(390,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#e2872a" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#e2872a"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 16 38 L 34 60" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="34" cy="60" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 24 58 L 40 58 L 46 82 L 18 82 Z" fill="#5c9686" stroke="#ede9e0" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- figure 5: bending, picking up needle, teal -->
+        <g transform="translate(500,8)">
+          <g transform="rotate(-55 0 72)">
+            <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+            <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+            <path d="M 16 38 L 28 55" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="28" cy="55" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          </g>
+          <path d="M -10 46 L -34 88" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-34" cy="88" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 6 72 L 18 84 L 10 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M -8 72 L -18 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="10" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="-18" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <g transform="rotate(-25 -40 92)">
+            <rect x="-50" y="89" width="20" height="5" rx="2" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+            <rect x="-31" y="89" width="5" height="5" fill="#9aa3a3" stroke="#14181c" stroke-width="1"/>
+            <line x1="-58" y1="91.5" x2="-66" y2="91.5" stroke="#ede9e0" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+      Puritas Urbis
+    </div>
+    <ul>
+      <li><a href="#problem">The Issue</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li><a href="#involved" class="nav-cta">Volunteer</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-seal" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="180" stroke="#ede9e0" stroke-width="1"/>
+    <circle cx="200" cy="200" r="150" stroke="#ede9e0" stroke-width="1"/>
+    <path d="M140 260 L260 140 M240 140 L260 140 L260 160" stroke="#ede9e0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Student-Led Cleanup Project · Boston, MA</span>
+      <h1>Puritas&nbsp;Urbis</h1>
+      <div class="latin">Latin for "a clean city"</div>
+      <p class="lede">We're a group of students working to clean up needles and other drug litter left on the streets near Mass &amp; Cass. We need more hands to help us do it. <strong style="color:var(--paper);">Join us.</strong></p>
+      <div class="btn-row">
+        <a href="#involved" class="btn btn-primary">Become a volunteer</a>
+        <a href="#contact" class="btn btn-ghost">Report a needle</a>
+      </div>
+    </div>
+    <div class="hero-seal-card">
+      <svg viewBox="0 0 580 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="20" y1="108" x2="560" y2="108" stroke="#333a40" stroke-width="2"/>
+
+        <g transform="translate(60,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 16 38 L 30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <circle cx="30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+        </g>
+
+        <g transform="translate(170,8)">
+          <g transform="rotate(55 0 72)">
+            <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#e2872a" stroke-width="2"/>
+            <rect x="-16" y="30" width="32" height="42" rx="14" fill="#e2872a"/>
+            <path d="M -16 38 L -28 55" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="-28" cy="55" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          </g>
+          <path d="M 10 46 L 34 88" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="34" cy="88" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -6 72 L -18 84 L -10 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M 8 72 L 18 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-10" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="18" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <g transform="rotate(25 40 92)">
+            <rect x="30" y="89" width="20" height="5" rx="2" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+            <rect x="26" y="89" width="5" height="5" fill="#9aa3a3" stroke="#14181c" stroke-width="1"/>
+            <line x1="50" y1="91.5" x2="58" y2="91.5" stroke="#ede9e0" stroke-width="2"/>
+          </g>
+        </g>
+
+        <g transform="translate(280,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 16 38 L 30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <circle cx="30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+        </g>
+
+        <g transform="translate(390,8)">
+          <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#e2872a" stroke-width="2"/>
+          <rect x="-16" y="30" width="32" height="42" rx="14" fill="#e2872a"/>
+          <path d="M -16 38 L -30 62" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-30" cy="62" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 16 38 L 34 60" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="34" cy="60" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M -8 72 L -14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 8 72 L 14 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="14" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 24 58 L 40 58 L 46 82 L 18 82 Z" fill="#5c9686" stroke="#ede9e0" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
+
+        <g transform="translate(500,8)">
+          <g transform="rotate(-55 0 72)">
+            <circle cx="0" cy="14" r="14" fill="#ede9e0" stroke="#5c9686" stroke-width="2"/>
+            <rect x="-16" y="30" width="32" height="42" rx="14" fill="#5c9686"/>
+            <path d="M 16 38 L 28 55" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="28" cy="55" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          </g>
+          <path d="M -10 46 L -34 88" stroke="#ede9e0" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="-34" cy="88" r="5" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <path d="M 6 72 L 18 84 L 10 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M -8 72 L -18 100" stroke="#ede9e0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="10" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <ellipse cx="-18" cy="100" rx="7" ry="4" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+          <g transform="rotate(-25 -40 92)">
+            <rect x="-50" y="89" width="20" height="5" rx="2" fill="#ede9e0" stroke="#14181c" stroke-width="1"/>
+            <rect x="-31" y="89" width="5" height="5" fill="#9aa3a3" stroke="#14181c" stroke-width="1"/>
+            <line x1="-58" y1="91.5" x2="-66" y2="91.5" stroke="#ede9e0" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+      <div class="motto">Our cleanup crew · Boston, Massachusetts</div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Problem</span>
+      <h2>There's a lot of trash on our streets.</h2>
+      <p>Mass &amp; Cass — where Massachusetts Avenue meets Melnea Cass Boulevard — is one of the hardest-hit areas in Boston's opioid crisis. Used needles, wrappers, and other drug litter get left on sidewalks, in parks, and near schools. That's dangerous for everyone nearby, including the people who use them.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><span class="num">01</span><span class="label">A dropped needle can hurt anyone who steps on it or picks it up by accident.</span></div>
+      <div class="stat"><span class="num">02</span><span class="label">There aren't enough safe places nearby to drop off used needles.</span></div>
+      <div class="stat"><span class="num">03</span><span class="label">We need more people reporting needles and more people cleaning them up.</span></div>
+    </div>
+    <p class="problem-copy">We don't think this is something the city can fix alone. Puritas Urbis is students and neighbors stepping in to <strong>build the missing pieces</strong> — more drop-off spots, faster cleanups, and a team of trained volunteers ready to help. <strong>That team needs you.</strong></p>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We're Building</span>
+      <h2>Four ways we're fixing this.</h2>
+      <p>Each idea below needs volunteers to make it happen. That's where you come in.</p>
+    </div>
+    <div class="sol-list">
+      <div class="sol-item">
+        <div class="sol-tag">
+          <div class="sol-icon">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" stroke="#5c9686" stroke-width="1.2"/>
+              <path d="M14 24 L20 30 L30 16" stroke="#e2872a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 16 L20 12" stroke="#ede9e0" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M30 30 L26 34" stroke="#ede9e0" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          01 / Exchange
+        </div>
+        <div>
+          <h3>Needle Exchange</h3>
+          <p>A spot where people can trade a used needle for a clean one and toss the old one safely. Fewer needles ever end up on the ground, and people get connected to help if they want it.</p>
+          <div class="meta">WE NEED PEOPLE TO HELP RUN THIS</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-tag">
+          <div class="sol-icon">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="12" y="10" width="20" height="26" rx="2" stroke="#5c9686" stroke-width="1.2"/>
+              <path d="M17 10 V6 H27 V10" stroke="#5c9686" stroke-width="1.2"/>
+              <path d="M17 22 L22 27 L27 18" stroke="#e2872a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          02 / Drop Boxes
+        </div>
+        <div>
+          <h3>Needle Drop Boxes</h3>
+          <p>Simple, locked boxes set up in the spots where we find the most needles, so people have somewhere safe to put them. We check and empty the boxes on a regular schedule.</p>
+          <div class="meta">WE'RE STILL PICKING SPOTS — HELP US SCOUT THEM</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-tag">
+          <div class="sol-icon">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="14" r="4" stroke="#5c9686" stroke-width="1.2"/>
+              <path d="M9 32 C9 24 12 20 16 20 C20 20 23 24 23 32" stroke="#5c9686" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="30" cy="14" r="4" stroke="#e2872a" stroke-width="1.2"/>
+              <path d="M23 32 C23 24 26 20 30 20 C34 20 37 24 37 32" stroke="#e2872a" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          03 / Cleanup Teams
+        </div>
+        <div>
+          <h3>Cleanup Teams</h3>
+          <p>Small groups that walk the area on a set schedule to pick up needles and other drug litter safely. Everyone gets quick training first — gloves, a grabber tool, and a sharps box. You never touch a needle with your hands.</p>
+          <div class="meta">TRAINING TAKES ABOUT 30 MINUTES — WE'LL TEACH YOU</div>
+        </div>
+      </div>
+      <div class="sol-item">
+        <div class="sol-tag">
+          <div class="sol-icon">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M22 8 C14 8 8 14 8 21 C8 27 12 32 17 34 L17 30 C13 28 11 25 11 21 C11 15 16 11 22 11 C28 11 33 15 33 21 C33 25 31 28 27 30 L27 34 C32 32 36 27 36 21 C36 14 30 8 22 8 Z" stroke="#e2872a" stroke-width="1.3"/>
+              <circle cx="22" cy="21" r="2.4" fill="#ede9e0"/>
+            </svg>
+          </div>
+          04 / Reporting
+        </div>
+        <div>
+          <h3>Report a Needle</h3>
+          <p>See a needle? Text, call, or email us the spot and a trained volunteer will go pick it up — usually within a day.</p>
+          <div class="meta">SEE CONTACT SECTION BELOW</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="involved">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">We Need You</span>
+      <h2>We're a small student group — and we need more people.</h2>
+      <p>No experience needed. We'll train you. Pick whichever one fits you best.</p>
+    </div>
+    <div class="involve-grid">
+      <div class="involve-card">
+        <div class="involve-icon">
+          <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="20" width="18" height="12" rx="1.5" stroke="#e2872a" stroke-width="1.2"/>
+            <path d="M14 20 V16 C14 12 16 10 19 10 C22 10 24 12 24 16 V20" stroke="#5c9686" stroke-width="1.2"/>
+            <path d="M14 25 L18 29 L25 21" stroke="#ede9e0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Join a Cleanup Team</h3>
+        <p>Walk the area with us on a set schedule. We give you gloves, a grabber tool, and quick training first.</p>
+      </div>
+      <div class="involve-card">
+        <div class="involve-icon">
+          <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M19 6 C12 6 8 12 8 18 C8 25 14 30 19 33 C24 30 30 25 30 18 C30 12 26 6 19 6 Z" stroke="#5c9686" stroke-width="1.2"/>
+            <circle cx="19" cy="18" r="4.5" stroke="#e2872a" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <h3>Help Us Report</h3>
+        <p>Keep an eye out on your normal route and send us the spot when you see a needle. Takes two minutes.</p>
+      </div>
+      <div class="involve-card">
+        <div class="involve-icon">
+          <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="13" cy="14" r="4.5" stroke="#e2872a" stroke-width="1.2"/>
+            <circle cx="25" cy="14" r="4.5" stroke="#5c9686" stroke-width="1.2"/>
+            <path d="M6 32 C6 25 9 21 13 21 C15 21 16.5 22 17.5 23.5" stroke="#e2872a" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M32 32 C32 25 29 21 25 21 C23 21 21.5 22 20.5 23.5" stroke="#5c9686" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Spread the Word</h3>
+        <p>Tell a friend, a classmate, or a neighbor. The more people who know about us, the more we can clean up.</p>
+      </div>
+    </div>
+    <div class="safety-note">
+      <strong>If you haven't been trained yet, please don't pick up a needle on your own.</strong> Just note where it is and report it below — a trained volunteer will handle it safely.
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Get In Touch</span>
+      <h2 style="margin-top:10px;font-size:32px;">Want to volunteer? Start here.</h2>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><span class="v"><a href="mailto:benjaminnguyen756@gmail.com">benjaminnguyen756@gmail.com</a></span></li>
+        <li><span class="k">Phone</span><span class="v"><a href="tel:+18574528008">(857) 452-8008</a></span></li>
+      </ul>
+    </div>
+    <div class="contact-note">
+      <p>Text, call, or email us if you want to join a cleanup team, report a needle, or just have questions. We'll get back to you fast.</p>
+      <p>Reporting a needle? Just tell us the closest cross streets or a landmark so we can find it quick.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Puritas Urbis · Boston, Massachusetts</p>
+    <p>Run by students · Not a substitute for emergency services</p>
+  </div>
+</footer>
+
+</body>
+</html>
